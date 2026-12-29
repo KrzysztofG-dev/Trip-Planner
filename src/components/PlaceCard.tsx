@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import LazyLoad from 'react-lazyload';
 import { Place } from "@/types/place";
 import { Star, ChevronDown, ChevronUp } from "lucide-react";
 import { motion, AnimatePresence } from 'motion/react'
@@ -19,12 +18,6 @@ export default function PlaceCard({ event, onClick }: PlaceCardProps) {
     };
 
     return (
-        <LazyLoad
-            height={expanded ? 300 : 128} // Adjust height based on expanded state
-            offset={-64}
-            once
-            placeholder={<div className="h-32 animate-pulse bg-gray-300 rounded-lg" />}
-        >
             <div
                 onClick={onClick}
                 role="button"
@@ -35,6 +28,8 @@ export default function PlaceCard({ event, onClick }: PlaceCardProps) {
                     {/* Image */}
                     <img
                         src={event.img || "/place_default_thumbnail_image.png"}
+                        loading="lazy"
+                        decoding="async"
                         className={`size-32 aspect-square object-cover ${expanded ? "rounded-tl-sm" : "rounded-l-sm"}`}
                         alt={event.name}
                         onError={(e) => {
@@ -154,6 +149,5 @@ export default function PlaceCard({ event, onClick }: PlaceCardProps) {
                     )}
                 </AnimatePresence>
             </div>
-        </LazyLoad>
     );
 }
