@@ -4,7 +4,7 @@
 
 The Vite development server (`npm run dev`) automatically connects Firebase Auth, Firestore, and Functions to the local emulators. It uses the demo project ID `demo-tripplanner`, so local development does not need production Firebase credentials.
 
-Start the emulators in another terminal (the first run uses `npx` to download Firebase CLI if needed):
+Install project dependencies, then start the emulators in another terminal:
 
 ```sh
 npm run emulators
